@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #F8FAFC;
+    color: #0F172A;
+  }
+
+  /* Remove default focus outlines, add custom */
+  *:focus-visible {
+    outline: 2px solid rgba(244, 63, 94, 0.5);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Custom Scrollbar (light theme) ──────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* ── Glassmorphism Card (light theme) ──────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 
+    0 1px 3px rgba(15, 23, 42, 0.02), 
+    0 4px 16px rgba(15, 23, 42, 0.02),
+    0 16px 36px -4px rgba(244, 63, 94, 0.04);
+}
+
+/* ── Premium Card Hover Effect ──────────────────────────────────────── */
+.card-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-hover:hover {
+  transform: translateY(-4px) scale(1.005);
+  border-color: rgba(244, 63, 94, 0.3);
+  box-shadow:
+    0 20px 40px -15px rgba(244, 63, 94, 0.12),
+    0 8px 20px -6px rgba(15, 23, 42, 0.04),
+    0 0 0 1px rgba(244, 63, 94, 0.06);
+}
+
+/* ── Gradient Border Card ───────────────────────────────────────────── */
+.gradient-border {
+  position: relative;
+  border: none;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.25), rgba(245, 158, 11, 0.15), rgba(244, 63, 94, 0.05));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Shimmer Loading Effect ─────────────────────────────────────────── */
+.shimmer-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(244, 63, 94, 0) 0%,
+    rgba(244, 63, 94, 0.06) 50%,
+    rgba(244, 63, 94, 0) 100%
+  );
+  background-size: 200% 100%;
+}
+
+/* ── Gradient Text Utility ──────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, #E11D48 0%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-warm {
+  background: linear-gradient(135deg, #F59E0B 0%, #E11D48 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glow Effects (subtler for light theme) ────────────────────────── */
+.glow-brand {
+  box-shadow: 0 0 25px rgba(244, 63, 94, 0.12), 0 0 50px rgba(244, 63, 94, 0.04);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.12), 0 0 40px rgba(16, 185, 129, 0.04);
+}
+
+.glow-rose {
+  box-shadow: 0 0 20px rgba(244, 63, 94, 0.12), 0 0 40px rgba(244, 63, 94, 0.04);
+}
+
+/* ── Background mesh gradient (for hero sections — light) ───────────── */
+.bg-mesh {
+  background:
+    radial-gradient(at 15% 15%, rgba(244, 63, 94, 0.07) 0%, transparent 60%),
+    radial-gradient(at 85% 15%, rgba(245, 158, 11, 0.06) 0%, transparent 60%),
+    radial-gradient(at 50% 85%, rgba(236, 72, 153, 0.05) 0%, transparent 60%);
+}
+
+/* ── Timeline connector for reasoning steps ─────────────────────────── */
+.timeline-item {
+  position: relative;
+}
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 26px;
+  bottom: -22px;
+  width: 2px;
+  background: linear-gradient(to bottom, rgba(244, 63, 94, 0.25) 0%, rgba(245, 158, 11, 0.08) 100%);
+}
+.timeline-item:last-child::after {
+  display: none;
+}
+
+/* ── Animated premium buttons ──────────────────────────────────────── */
+.btn-premium-gradient {
+  background: linear-gradient(135deg, #F43F5E 0%, #E11D48 50%, #F59E0B 100%);
+  background-size: 200% auto;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-premium-gradient:hover {
+  background-position: right center;
+  box-shadow: 0 10px 25px -5px rgba(244, 63, 94, 0.35);
+}
+
+/* ── Stagger animation delays ───────────────────────────────────────── */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+
+/* ── Smooth transitions for interactive elements ────────────────────── */
+.transition-smooth {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Pill badge utility ─────────────────────────────────────────────── */
+.pill {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
+}
